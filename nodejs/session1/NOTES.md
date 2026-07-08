@@ -15,7 +15,7 @@ If an app is complex, booting it up might require setting environment variables,
 ## 3. dependencies vs devDependencies
 - **dependencies** (like `dayjs`): The application will literally crash if this is missing. When we deploy our code to a live production server, npm installs these.
 - **devDependencies** (like `nodemon`): These are helper tools. `nodemon` restarts the terminal automatically when I hit save. A live production server doesn't need to restart on save, so we put `nodemon` in devDependencies to keep the final production build lightweight.
-
+git checkout nodejs/session1-activity
 ## 4. package.json vs package-lock.json
 - `package.json` gives npm general instructions (e.g., "Install any dayjs version that starts with 1.11").
 - `package-lock.json` locks down the *exact* version that was downloaded (e.g., exactly "1.11.21"). This ensures that when my teammate clones the repo tomorrow, they get the exact same code I have, preventing the classic "it works on my machine" bug.
