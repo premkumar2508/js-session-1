@@ -21,6 +21,7 @@ export default function useInternForm(): UseInternFormReturn {
       ...prev,
       [name]: type === 'checkbox' ? (e.target as HTMLInputElement).checked : name === 'score' ? Number(value) : value,
     }))
+    setError('')
   }
 
   function handleReset(): void { setForm(initialForm); setError('') }
