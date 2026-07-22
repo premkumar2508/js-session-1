@@ -1,0 +1,7 @@
+const fs = require('fs')
+fs.writeFileSync('session1/output.txt', 'Hello from Node.js file system!')
+const content = fs.readFileSync('session1/output.txt', 'utf8')
+console.log("File content:", content)
+fs.appendFileSync('session1/output.txt', '\nThis line was appended.')
+const updated = fs.readFileSync('session1/output.txt', 'utf8')
+console.log("Updated content:", updated)
