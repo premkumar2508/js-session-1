@@ -1,6 +1,6 @@
 // src/test/intern-utils.test.ts
 import { test, expect } from 'vitest'
-import { filterInterns, Intern } from '../src/utils/intern-utils'
+import { filterInterns, type Intern } from '../utils/intern-utils'
 
 const mockInterns: Intern[] = [
   { id: 1, name: 'Rahul', role: 'Frontend', score: 90, isPresent: true },

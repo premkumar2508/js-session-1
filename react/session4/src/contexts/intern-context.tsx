@@ -1,3 +1,10 @@
+// Testability audit — intern-context.tsx
+// Q1 Predictable output?   MOSTLY — State updates are predictable, but ID generation relies on the current time.
+// Q2 No external deps?     YES — No network or browser APIs used.
+// Q3 Dependencies injectable? NO — The ID generation (Date.now()) is hardcoded inside addIntern.
+// Verdict: Medium Testability
+
+
 /* CONTEXT SEPARATION
 Why keep Theme and Interns separate? React Context triggers a re-render for EVERY component 
 consuming it when the value changes. If they were combined, toggling Dark Mode would force 

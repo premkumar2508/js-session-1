@@ -58,4 +58,20 @@ describe('AddInternForm', () => {
       })
     })
   })
+
+  describe('interactions', () => {
+    test('Missing Pyramid Layer: Attendance toggle updates state visually', async () => {
+      const user = userEvent.setup()
+      render(<AddInternForm />)
+      
+      const checkbox = screen.getByRole('checkbox', { name: /Present/i })
+      
+      // It should be checked by default
+      expect(checkbox).toBeChecked()
+      
+      // Clicking it should uncheck it
+      await user.click(checkbox)
+      expect(checkbox).not.toBeChecked()
+    })
+  })
 })
