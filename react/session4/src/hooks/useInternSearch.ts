@@ -1,3 +1,9 @@
+// Testability
+// Q1 Predictable output?   YES — Given the same interns array and searchTerm, it always returns the same filtered list.
+// Q2 No external deps?     YES — It relies purely on the React useMemo hook; no network or browser APIs.
+// Q3 Dependencies injectable? YES — Data (interns) and searchTerm are passed as arguments.
+// Verdict: Higly Testable
+
 /* USEMEMO IMPACT
 If you remove `useMemo`, the `.filter()` and `.reduce()` operations run on EVERY re-render of 
 the consuming component. If the component re-renders because a different state (like a modal opening) 
@@ -30,3 +36,7 @@ export default function useInternSearch(interns: Intern[]): UseInternSearchRetur
 
   return { search, setSearch, filtered, stats }
 }
+/*Before the refactor, the Arrange step for testing useInternForm required wrapping the hook in a mock context provider.
+ After refactoring, the Arrange step is simply creating a vi.fn() and passing it in. 
+ The test is completely isolated from the Context API.
+ */

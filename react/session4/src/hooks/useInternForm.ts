@@ -1,38 +1,50 @@
-import { useState } from 'react'
+// Testability 
+// Q1 Predictable output?   NO — Relies on internal state and side effects (calling context directly).
+// Q2 No external deps?     NO — Directly imports and uses the useInterns context.
+// Q3 Dependencies injectable? NO — The context and ID generation are hardcoded inside the hook.
+// Verdict: Low Testability
 
-interface InternFormState { name: string; score: number; isPresent: boolean; role: string }
-interface UseInternFormReturn {
-  form: InternFormState
-  error: string
-  handleChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void
-  handleReset: () => void
-  isValid: () => boolean
-}
 
-const initialForm: InternFormState = { name: '', score: 0, isPresent: true, role: 'Frontend' }
+// src/hooks/useInternForm.ts
+import { useState, type FormEvent } from 'react'
+import { generateInternId } from '../utils/generate-id'
+export function useInternForm(addIntern: (intern: any) => void) {
+  const [name, setName] = useState('')
+  const [score, setScore] = useState(0)
+  const [role, setRole] = useState('Frontend')
+  const [isPresent, setIsPresent] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  
+  const submit = (e?: FormEvent) => {
+    if (e) e.preventDefault()
+    
+    if (!name.trim()) {
+      setError('Name is required')
+      return
+    }
+    if (score < 0 || score > 100) {
+      setError('Score must be 0–100')
+      return
+    }
 
-export default function useInternForm(): UseInternFormReturn {
-  const [form, setForm] = useState<InternFormState>(initialForm)
-  const [error, setError] = useState<string>('')
-
-  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>): void {
-    const { name, value, type } = e.target
-    setForm(prev => ({
-      ...prev,
-      [name]: type === 'checkbox' ? (e.target as HTMLInputElement).checked : name === 'score' ? Number(value) : value,
-    }))
+    // Pass all 4 fields to your context
+     addIntern({ name, score, role, isPresent, id: generateInternId() })
+    // Playwright checks that the form clears after submission:
+    setName('')
+    setScore(0)
+    setRole('Frontend')
+    setIsPresent(true)
+    setError(null)
   }
 
-  function handleReset(): void { setForm(initialForm); setError('') }
-  function isValid(): boolean {
-    if (!form.name.trim()) { setError('Name is required'); return false }
-    if (form.score < 0 || form.score > 100) { setError('Score must be 0–100'); return false }
-    setError(''); return true
+  return { 
+    name, setName, 
+    score, setScore, 
+    role, setRole, 
+    isPresent, setIsPresent, 
+    submit, error, setError 
   }
-
-  return { form, error, handleChange, handleReset, isValid }
 }
-
 /*
 RETURN TYPE INTERFACES
 Defining `UseInternFormReturn` creates a strict API contract. The component consuming this 
