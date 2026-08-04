@@ -8,7 +8,9 @@
 // Pattern 1: Functions that return without indicating success or failure. The `submit` function returns `void` whether it succeeds or fails.
 // Pattern 2: Silent early returns. `if (!name.trim()) return` halts execution without throwing.
 
-// src/hooks/useInternForm.ts
+//  "This file manages the local input state of the form and handles the submission process."
+// Concerns mixed: Form state management (useState), business logic (validating name/score), and coordination (calling the context to save data).
+
 import { useState, type FormEvent } from 'react'
 import { generateInternId } from '../utils/generate-id'
 export function useInternForm(addIntern: (intern: any) => void) {

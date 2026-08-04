@@ -14,6 +14,9 @@ result and only recalculates if `interns` or `search` explicitly change.
 // Silent failure audit — useInternSearch.ts
 // Pattern 1: Silent defaults masking missing values. `interns.length > 0 ? ... : 0` masks `NaN` (dividing by zero) by defaulting to `0`.
 
+// Job: "This file manages the search input string and computes the filtered list and average statistics."
+// Concerns mixed : UI state (holding the search string) and business logic (filtering arrays and calculating mathematical averages).
+
 import { useState, useMemo } from 'react'
 import { assert } from '../utils/assert'
 interface Intern { id: number; name: string; score: number; role: string; isPresent: boolean }

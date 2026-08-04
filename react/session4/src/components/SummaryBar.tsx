@@ -13,7 +13,8 @@
  * which violates the FIRST principle of Isolation/Independence.
  */
 
-// src/components/SummaryBar.tsx
+// "This file displays the visual summary statistics of the current interns."
+// Concerns mixed: UI rendering (JSX) and data derivation (if the math to calculate averages/totals is done directly inside this file instead of a service/container).
 //import React from 'react'
 import { useInterns } from '../contexts/intern-context'
 

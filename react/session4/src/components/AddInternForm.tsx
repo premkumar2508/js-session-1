@@ -1,3 +1,6 @@
+// "This file renders the visual form inputs and buttons for adding a new intern."
+// Concerns mixed: Pure UI rendering (JSX) and DOM event handling. (If inline validation is present here, it mixes business rules with presentation).
+
 import { useInternForm } from '../hooks/useInternForm'
 import { useInterns } from '../contexts/intern-context'
 
