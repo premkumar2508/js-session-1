@@ -4,6 +4,9 @@
 // Q3 Dependencies injectable? NO — The context and ID generation are hardcoded inside the hook.
 // Verdict: Low Testability
 
+// Silent failure audit — useInternForm.ts
+// Pattern 1: Functions that return without indicating success or failure. The `submit` function returns `void` whether it succeeds or fails.
+// Pattern 2: Silent early returns. `if (!name.trim()) return` halts execution without throwing.
 
 // src/hooks/useInternForm.ts
 import { useState, type FormEvent } from 'react'
@@ -51,3 +54,6 @@ Defining `UseInternFormReturn` creates a strict API contract. The component cons
 hook gets perfect IntelliSense autocomplete, and the TypeScript compiler prevents the hook 
 from accidentally returning undocumented, broken data. 
 */
+
+//  Which silent failure pattern here is most likely to cause a hard-to-diagnose bug?
+//  The `submit` function returning void silently. If another function calls `submit()` and needs to close a modal ONLY if it succeeds, it has no way of knowing if validation failed or passed, leading to the modal closing on invalid data.

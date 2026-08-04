@@ -11,8 +11,11 @@ changes, the expensive loop processes 10,000 array items for no reason. `useMemo
 result and only recalculates if `interns` or `search` explicitly change.
  */
 
-import { useState, useMemo } from 'react'
+// Silent failure audit — useInternSearch.ts
+// Pattern 1: Silent defaults masking missing values. `interns.length > 0 ? ... : 0` masks `NaN` (dividing by zero) by defaulting to `0`.
 
+import { useState, useMemo } from 'react'
+import { assert } from '../utils/assert'
 interface Intern { id: number; name: string; score: number; role: string; isPresent: boolean }
 interface UseInternSearchReturn {
   search: string
@@ -33,10 +36,12 @@ export default function useInternSearch(interns: Intern[]): UseInternSearchRetur
     present: interns.filter(i => i.isPresent).length,
     avg: interns.length > 0 ? Math.round(interns.reduce((s, i) => s + i.score, 0) / interns.length) : 0,
   }), [interns])
-
+  assert(Array.isArray(filtered), 'useInternSearch: filter must always return an array')
   return { search, setSearch, filtered, stats }
 }
 /*Before the refactor, the Arrange step for testing useInternForm required wrapping the hook in a mock context provider.
  After refactoring, the Arrange step is simply creating a vi.fn() and passing it in. 
  The test is completely isolated from the Context API.
  */
+//Which silent failure pattern here is most likely to cause a hard-to-diagnose bug?
+//The silent default to 0 for the average score. If a bug deletes the intern array, the dashboard shows an average score of "0". The developer might think all interns scored a zero, rather than realizing the data is completely missing.
