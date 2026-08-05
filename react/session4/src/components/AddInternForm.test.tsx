@@ -43,7 +43,7 @@ describe('AddInternForm', () => {
       await user.clear(screen.getByPlaceholderText('Score (0-100)'))
       await user.type(screen.getByPlaceholderText('Score (0-100)'), '150')
       await user.click(screen.getByRole('button', { name: 'Add Intern' }))
-      expect(screen.getByText('Score must be 0–100')).toBeInTheDocument()
+      expect(screen.getByText('validateInternForm: score must be 0–100, got: 150')).toBeInTheDocument()
     })
 
     test('clears error when valid name is entered', async () => {

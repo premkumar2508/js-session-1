@@ -31,7 +31,7 @@ test.describe('Intern Dashboard', () => {
 
 test.describe('Locator Practice — getByRole', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('http://localhost:5173');
   });
 
   // getByRole is preferred because it tests accessibility. It ensures your HTML is semantically correct
