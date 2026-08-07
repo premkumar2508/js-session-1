@@ -3,7 +3,7 @@ import ScoreStats from './components/ScoreStats'
 // Assuming these were created per the instructions:
 import AddInternForm from './components/AddInternForm'
 import InternSearch from './components/InternSearch'
-import InternListWithCallback from './components/InternListWithCallback'
+import InternListWithCallback from './components/InternList'
 
 /* COMPONENT ARCHITECTURE LAYERS
 - Contexts: The Global Database. Holds overarching state (Theme, Interns) accessible to any child.
