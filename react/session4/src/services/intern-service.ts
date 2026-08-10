@@ -14,7 +14,7 @@ export function createIntern(form: InternFormState, generateId: () => number = D
 // Returns an error string, or null if valid
 export function validateInternForm(form: InternFormState): string | null {
   if (!form.name.trim()) return 'Name is required'
-  if (form.score < 0 || form.score > 100) return 'Score must be 0–100'
+  if (form.score < 0 || form.score > 10) return 'Score must be 0–100'
   return null
 }
 

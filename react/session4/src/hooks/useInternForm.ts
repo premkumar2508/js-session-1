@@ -28,10 +28,18 @@ export function useInternForm(addIntern: (intern: any) => void) {
   const [isPresent, setIsPresent] = useState(true);
   const [error, setError] = useState<string | null>(null);
   
-  const submit = (e?: FormEvent) => {
+ const submit = (e?: FormEvent) => {
     if (e) e.preventDefault();
     
-    //  Guard clause utilizing Task 3.1 Extracted Function
+    // --- Task 6.2: Grouped Logging (Guarded for Dev only) ---
+    if (import.meta.env.DEV) {
+      console.group('submit() called');
+      console.log('Form State:', { name, score, role, isPresent });
+      console.log('Validation Error:', validateInternForm(name, score));
+      console.groupEnd();
+    }
+    // --------------------------------------------------------
+
     const validationError = validateInternForm(name, score);
     if (validationError) {
       setError(validationError);
